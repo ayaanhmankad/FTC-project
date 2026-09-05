@@ -16,7 +16,6 @@ public class Firstproject extends JPanel {
     double integral = 0;
     double lastError = 0;
 
-    // Improved PID constants - better tuning to prevent oscillation
     double Kp = 0.8;
     double Ki = 0.05;
     double Kd = 1.2;
@@ -165,7 +164,6 @@ public class Firstproject extends JPanel {
                 ax += nx * strength;
                 ay += ny * strength;
 
-                // Tangential component for smoother flow
                 ax += (-ny) * strength * 0.5;
                 ay += (nx) * strength * 0.5;
             }
@@ -198,7 +196,6 @@ public class Firstproject extends JPanel {
             fy /= mag;
         }
 
-        // PID HEADING CONTROLLER
         double desired = Math.toDegrees(Math.atan2(fy, fx));
         double error = normalizeAngle(desired - heading);
 
